@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://4pqund3nukl7"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://dc3b6rl0h67jb" path="res://Dark-Grass.png" id="2_epypp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(128, 128.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q6r6c"]
+texture = ExtResource("2_epypp")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7bj0d"]
+sources/0 = SubResource("TileSetAtlasSource_q6r6c")
+
+[node name="Node2D" type="Node2D" unique_id=1841241701]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=73883611]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1012456746]
+texture = ExtResource("1_0e48y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=942472459]
+position = Vector2(0, -0.25)
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=726314898]
+tile_set = SubResource("TileSet_7bj0d")
