@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="Phantom"
-run/main_scene="uid://4pqund3nukl7"
+run/main_scene="uid://bh1daad7dq4yf"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
 [display]
 
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
