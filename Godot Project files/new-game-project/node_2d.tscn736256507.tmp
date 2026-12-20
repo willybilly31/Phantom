@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://4pqund3nukl7"]
+
+[ext_resource type="Texture2D" uid="uid://cobcufu6bt3sb" path="res://Ghost-Guy-Full.png" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://vdusbl8l2gb7" path="res://playermovement.gd" id="1_epypp"]
+
+[node name="Node2D" type="Node2D" unique_id=974210121]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1976166053]
+script = ExtResource("1_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1995888333]
+texture_filter = 1
+texture = ExtResource("1_0e48y")

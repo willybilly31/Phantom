@@ -1,31 +1,119 @@
-[gd_scene format=3 uid="uid://4pqund3nukl7"]
+[gd_scene format=4 uid="uid://4pqund3nukl7"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://cobcufu6bt3sb" path="res://Ghost-Guy-Full-Right.png" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://vdusbl8l2gb7" path="res://playermovement.gd" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://dc3b6rl0h67jb" path="res://Dark-Grass.png" id="2_epypp"]
+[ext_resource type="Texture2D" uid="uid://sy2uwn345ync" path="res://Ghost-Guy-Full-Still.png" id="2_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://bpag53u7x6x5w" path="res://Ghost-Guy-Full-Left.png" id="3_kdubu"]
+[ext_resource type="Texture2D" uid="uid://btpk434vy3gi3" path="res://Background.png" id="5_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://dmo4x1h3xflmb" path="res://Dirt.png" id="6_d21ai"]
+[ext_resource type="Texture2D" uid="uid://d2vd0yk5a3dc1" path="res://Deadly-Water.png" id="7_rj586"]
+[ext_resource type="Script" uid="uid://3o585nc48pwv" path="res://deadly_water.gd" id="8_rj586"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
-size = Vector2(128, 128.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(14, 16)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q6r6c"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_epypp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_q6r6c")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kdubu")
+}],
+"loop": 1,
+"name": &"Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0e48y")
+}],
+"loop": 1,
+"name": &"Right",
+"speed": 5.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_epypp"]
 texture = ExtResource("2_epypp")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
-[sub_resource type="TileSet" id="TileSet_7bj0d"]
-sources/0 = SubResource("TileSetAtlasSource_q6r6c")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xm3mb"]
+texture = ExtResource("6_d21ai")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
-[node name="Node2D" type="Node2D" unique_id=1841241701]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5u11s"]
+texture = ExtResource("7_rj586")
+0:0/0 = 0
+1:0/0 = 0
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=73883611]
+[sub_resource type="TileSet" id="TileSet_0e48y"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_epypp")
+sources/1 = SubResource("TileSetAtlasSource_xm3mb")
+sources/2 = SubResource("TileSetAtlasSource_5u11s")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1012456746]
-texture = ExtResource("1_0e48y")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4d7sh"]
+size = Vector2(1590, 31)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=942472459]
-position = Vector2(0, -0.25)
-shape = SubResource("RectangleShape2D_0hol4")
+[node name="Node2D" type="Node2D" unique_id=974210121]
+position = Vector2(-8, 8)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=726314898]
-tile_set = SubResource("TileSet_7bj0d")
+[node name="player" type="CharacterBody2D" parent="." unique_id=1976166053]
+collision_layer = 2
+script = ExtResource("1_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2107365405]
+position = Vector2(-15, -8)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=1998155897]
+position = Vector2(-15, -8)
+sprite_frames = SubResource("SpriteFrames_epypp")
+animation = &"Idle"
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1057553423]
+offset = Vector2(0, -16)
+zoom = Vector2(5, 5)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=1777682080]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="player/CanvasLayer" unique_id=1350141664]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_4d7sh")
+expand_mode = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1590199621]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD+/wAAAAAAAAEAAAD//wAAAAABAAEAAAAAAAAAAAABAAAAAAABAAAAAAAAAAEAAAACAAAAAAABAAAAAAD9/wAAAAAAAAAAAAADAAAAAAAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAGAAAAAQAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAIAAAAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAFAAIAAgAAAAAAAAAEAAIAAgAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAgAAAAAAAAD8/wIAAgAAAAAAAAD7/wIAAgAAAAAAAAAEAAMAAgABAAAAAAAFAAMAAgABAAAAAAAJAAMAAQAAAAAAAAAKAAMAAgABAAAAAAD8/wMAAgABAAAAAAD7/wMAAgABAAAAAAD6/wMAAgABAAAAAAD5/wMAAgABAAAAAAALAAMAAgABAAAAAAAMAAMAAgABAAAAAAANAAMAAgABAAAAAAAOAAMAAgABAAAAAAD4/wMAAgABAAAAAAD3/wMAAgABAAAAAAD2/wMAAgABAAAAAAD6/wIAAgAAAAAAAAD5/wIAAgAAAAAAAAD4/wIAAgAAAAAAAAD3/wIAAgAAAAAAAAD2/wIAAgAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAIAAgAAAAAAAAD1/wIAAgAAAAAAAAD0/wIAAgAAAAAAAADz/wIAAgAAAAAAAADy/wIAAgAAAAAAAADx/wIAAgAAAAAAAADw/wIAAgAAAAAAAADv/wIAAgAAAAAAAADu/wIAAgAAAAAAAADt/wIAAgAAAAAAAADs/wIAAgAAAAAAAADr/wIAAgAAAAAAAADq/wIAAgAAAAAAAADp/wIAAgAAAAAAAADo/wIAAgAAAAAAAADn/wIAAgAAAAAAAADm/wIAAgAAAAAAAADl/wIAAgAAAAAAAADk/wIAAgAAAAAAAAD1/wMAAgABAAAAAAD0/wMAAgABAAAAAADz/wMAAgABAAAAAADy/wMAAgABAAAAAADx/wMAAgABAAAAAADw/wMAAgABAAAAAADv/wMAAgABAAAAAADu/wMAAgABAAAAAADt/wMAAgABAAAAAADs/wMAAgABAAAAAADr/wMAAgABAAAAAADq/wMAAgABAAAAAADp/wMAAgABAAAAAADo/wMAAgABAAAAAADn/wMAAgABAAAAAADm/wMAAgABAAAAAADl/wMAAgABAAAAAADk/wMAAgABAAAAAAAJAAEAAQAAAAAAAAAJAAAAAQAAAAAAAAAJAP//AAAAAAAAAAAOAAQAAgABAAAAAAANAAQAAgABAAAAAAAMAAQAAgABAAAAAAALAAQAAgABAAAAAAAKAAQAAgABAAAAAAAJAAQAAQAAAAAAAAAIAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAFAAQAAgABAAAAAAAEAAQAAgABAAAAAAADAAQAAQAAAAAAAAACAAQAAQAAAAAAAAABAAQAAQAAAAAAAAAAAAQAAQAAAAAAAAD//wQAAQAAAAAAAAD+/wQAAQAAAAAAAAD9/wQAAQAAAAAAAAD8/wQAAgABAAAAAAD7/wQAAgABAAAAAAD6/wQAAgABAAAAAAD5/wQAAgABAAAAAAD4/wQAAgABAAAAAAD3/wQAAgABAAAAAADk/wQAAgABAAAAAADk/wUAAgABAAAAAADk/wYAAgABAAAAAADl/wQAAgABAAAAAADl/wUAAgABAAAAAADl/wYAAgABAAAAAADm/wQAAgABAAAAAADm/wUAAgABAAAAAADm/wYAAgABAAAAAADn/wQAAgABAAAAAADn/wUAAgABAAAAAADn/wYAAgABAAAAAADo/wQAAgABAAAAAADo/wUAAgABAAAAAADo/wYAAgABAAAAAADp/wQAAgABAAAAAADp/wUAAgABAAAAAADp/wYAAgABAAAAAADq/wQAAgABAAAAAADq/wUAAgABAAAAAADq/wYAAgABAAAAAADr/wQAAgABAAAAAADr/wUAAgABAAAAAADr/wYAAgABAAAAAADs/wQAAgABAAAAAADs/wUAAgABAAAAAADs/wYAAgABAAAAAADt/wQAAgABAAAAAADt/wUAAgABAAAAAADt/wYAAgABAAAAAADu/wQAAgABAAAAAADu/wUAAgABAAAAAADu/wYAAgABAAAAAADv/wQAAgABAAAAAADv/wUAAgABAAAAAADv/wYAAgABAAAAAADw/wQAAgABAAAAAADw/wUAAgABAAAAAADw/wYAAgABAAAAAADx/wQAAgABAAAAAADx/wUAAgABAAAAAADx/wYAAgABAAAAAADy/wQAAgABAAAAAADy/wUAAgABAAAAAADy/wYAAgABAAAAAADz/wQAAgABAAAAAADz/wUAAgABAAAAAADz/wYAAgABAAAAAAD0/wQAAgABAAAAAAD0/wUAAgABAAAAAAD0/wYAAgABAAAAAAD1/wQAAgABAAAAAAD1/wUAAgABAAAAAAD1/wYAAgABAAAAAAD2/wQAAgABAAAAAAD2/wUAAgABAAAAAAD2/wYAAgABAAAAAAD3/wUAAgABAAAAAAD3/wYAAgABAAAAAAD4/wUAAgABAAAAAAD4/wYAAgABAAAAAAD5/wUAAgABAAAAAAD5/wYAAgABAAAAAAD6/wUAAgABAAAAAAD6/wYAAgABAAAAAAD7/wUAAgABAAAAAAD7/wYAAgABAAAAAAD8/wUAAgABAAAAAAD8/wYAAgABAAAAAAD9/wUAAgABAAAAAAD9/wYAAgABAAAAAAD+/wUAAgABAAAAAAD+/wYAAgABAAAAAAD//wUAAgABAAAAAAD//wYAAgABAAAAAAAAAAUAAgABAAAAAAAAAAYAAgABAAAAAAABAAUAAgABAAAAAAABAAYAAgABAAAAAAACAAUAAgABAAAAAAACAAYAAgABAAAAAAADAAUAAgABAAAAAAADAAYAAgABAAAAAAAEAAUAAgABAAAAAAAEAAYAAgABAAAAAAAFAAUAAgABAAAAAAAFAAYAAgABAAAAAAAGAAUAAgABAAAAAAAGAAYAAgABAAAAAAAHAAUAAgABAAAAAAAHAAYAAgABAAAAAAAIAAUAAgABAAAAAAAIAAYAAgABAAAAAAAJAAUAAgABAAAAAAAJAAYAAgABAAAAAAAKAAUAAgABAAAAAAAKAAYAAgABAAAAAAALAAUAAgABAAAAAAALAAYAAgABAAAAAAAMAAUAAgABAAAAAAAMAAYAAgABAAAAAAANAAUAAgABAAAAAAANAAYAAgABAAAAAAAOAAUAAgABAAAAAAAOAAYAAgABAAAAAAA=")
+tile_set = SubResource("TileSet_0e48y")
+
+[node name="DeadlyWater" type="Area2D" parent="." unique_id=1968995458]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("8_rj586")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadlyWater" unique_id=331021648]
+position = Vector2(332, 48)
+shape = SubResource("RectangleShape2D_4d7sh")
