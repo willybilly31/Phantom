@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Phantom"
-run/main_scene="uid://bh1daad7dq4yf"
+run/main_scene="uid://dhu73jaq0eomd"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 

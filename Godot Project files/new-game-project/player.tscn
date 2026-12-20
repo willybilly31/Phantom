@@ -84,7 +84,6 @@ position_smoothing_speed = 7.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1424686463]
 layer = -1
-visible = false
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1507658138]
 anchors_preset = 15
