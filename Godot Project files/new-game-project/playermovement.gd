@@ -8,6 +8,7 @@ extends CharacterBody2D
 
 @export var dash_speed = 400.0
 @export var dash_duration = 0.16
+@export var vertical_dash_duration = 0.10
 @export var dash_cooldown = 1.0
 @export var has_dash = true
 
@@ -22,6 +23,7 @@ var facing = 1
 var is_dashing = false
 var dash_direction = Vector2.RIGHT
 var dash_timer = 0.0
+var current_dash_duration = 0.0
 var cooldown_timer = 0.0
 
 var spawn_position: Vector2
@@ -143,22 +145,27 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-
 func start_dash():
 	is_dashing = true
-	dash_timer = dash_duration
 	safe_position = global_position
 	velocity = Vector2.ZERO
 
-	# Determine dash direction
-	if Input.is_key_pressed(KEY_W) and is_on_floor() or Input.is_key_pressed(KEY_SPACE) and is_on_floor():
+	# Upward dash
+	if (Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_SPACE)) and is_on_floor():
 		dash_direction = Vector2.UP
+		current_dash_duration = vertical_dash_duration
 
-	elif Input.is_key_pressed(KEY_S) and is_on_floor() or Input.is_key_pressed(KEY_CTRL) and is_on_floor():
+	# Downward dash
+	elif (Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_CTRL)) and is_on_floor():
 		dash_direction = Vector2.DOWN
+		current_dash_duration = vertical_dash_duration
 
+	# Horizontal dash
 	else:
 		dash_direction = Vector2(facing, 0)
+		current_dash_duration = dash_duration
+
+	dash_timer = current_dash_duration
 
 	# Only collide with anti-dash walls
 	collision_layer = 0
@@ -166,9 +173,7 @@ func start_dash():
 
 	# Ghost transparency effect
 	sprite.modulate.a = 0.4
-
 	sprite.play("Right" if facing == 1 else "Left")
-
 
 func end_dash():
 	global_position = safe_position

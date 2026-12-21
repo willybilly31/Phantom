@@ -138,6 +138,8 @@ animations = [{
 y_sort_enabled = true
 collision_layer = 2
 script = ExtResource("1_sweqy")
+jump_force = 160.0
+vertical_dash_duration = 0.12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067466372]
 position = Vector2(-15.5, -7.5)
@@ -158,18 +160,9 @@ position_smoothing_speed = 7.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1424686463]
 layer = -1
-visible = false
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1507658138]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("5_b26j0")
-expand_mode = 1
 
 [node name="ProgressBar" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1371554098]
+z_index = 8
 position = Vector2(56, 16)
 sprite_frames = SubResource("SpriteFrames_op7ga")
 animation = &"Progress"
@@ -177,6 +170,19 @@ frame = 3
 frame_progress = 0.489736
 
 [node name="DashBar" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=164196199]
+z_index = 8
 position = Vector2(56, 40)
 sprite_frames = SubResource("SpriteFrames_5tmop")
 animation = &"Recharge"
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1617947881]
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer" unique_id=1507658138]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b26j0")
+expand_mode = 1

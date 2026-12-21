@@ -106,7 +106,6 @@ tile_map_data = PackedByteArray("AAD+/wAAAAAAAAEAAAD//wAAAAABAAEAAAAAAAAAAAABAAA
 tile_set = SubResource("TileSet_0e48y")
 
 [node name="DeadlyWater" type="Area2D" parent="." unique_id=1968995458]
-visible = false
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("11_kb5eu")
