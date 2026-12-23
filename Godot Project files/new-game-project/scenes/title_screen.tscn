@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dhu73jaq0eomd"]
+
+[ext_resource type="Script" uid="uid://dnadtxofdi50w" path="res://scripts/main_menu.gd" id="1_05l2w"]
+[ext_resource type="Texture2D" uid="uid://djr0ommus0rc2" path="res://assets/Titlescreen.png" id="1_v6p8y"]
+[ext_resource type="Texture2D" uid="uid://bdfs33ns1lqlv" path="res://assets/buttons/Start-Button.png" id="3_hafda"]
+[ext_resource type="Texture2D" uid="uid://wt6m0xu34q7j" path="res://assets/buttons/Quit-Button.png" id="4_tpml5"]
+[ext_resource type="Texture2D" uid="uid://dme1uyokicb6c" path="res://assets/buttons/Contols-button.png" id="5_dc4i4"]
+
+[node name="TitleScreen" type="Node2D" unique_id=869678912]
+
+[node name="Main Menu" type="Control" parent="." unique_id=212047119]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05l2w")
+
+[node name="Background" type="TextureRect" parent="Main Menu" unique_id=1950414062]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_v6p8y")
+
+[node name="Play" type="TextureButton" parent="Main Menu" unique_id=1772929125]
+layout_mode = 0
+offset_left = -94.0
+offset_top = -2.0
+offset_right = 34.0
+offset_bottom = 30.0
+texture_normal = ExtResource("3_hafda")
+
+[node name="Quit" type="TextureButton" parent="Main Menu" unique_id=226804201]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 33.0
+offset_right = 104.0
+offset_bottom = 66.0
+texture_normal = ExtResource("4_tpml5")
+
+[node name="Controls" type="TextureButton" parent="Main Menu" unique_id=1807523297]
+layout_mode = 0
+offset_left = -142.0
+offset_top = 41.0
+offset_right = -14.0
+offset_bottom = 81.0
+texture_normal = ExtResource("5_dc4i4")

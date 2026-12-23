@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bs0tw1meted2a"]
+
+[ext_resource type="Script" uid="uid://cj85qlkxrvapu" path="res://scenes/control_menu.gd" id="1_rlf2g"]
+[ext_resource type="Texture2D" uid="uid://cy2a0t3dko41d" path="res://assets/Controls-Menu.png" id="2_rlf2g"]
+[ext_resource type="Texture2D" uid="uid://bmnv4mygur7vd" path="res://assets/buttons/Back-Button.png" id="3_137nn"]
+
+[node name="ControlMenu" type="Node2D" unique_id=227750485]
+
+[node name="Main Menu" type="Control" parent="." unique_id=862119991]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rlf2g")
+
+[node name="Background" type="TextureRect" parent="Main Menu" unique_id=530464596]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rlf2g")
+
+[node name="Back" type="TextureButton" parent="Main Menu" unique_id=553483157]
+layout_mode = 0
+offset_left = -150.0
+offset_top = -80.0
+offset_right = -78.0
+offset_bottom = -62.0
+texture_normal = ExtResource("3_137nn")
+ignore_texture_size = true
+stretch_mode = 0
