@@ -152,12 +152,12 @@ func start_dash():
 	velocity = Vector2.ZERO
 
 	# Upward dash
-	if Input.is_key_pressed(KEY_W):
+	if Input.is_key_pressed(KEY_W) and is_on_floor():
 		dash_direction = Vector2.UP
 		current_dash_duration = vertical_dash_duration
 
 	# Downward dash
-	elif Input.is_key_pressed(KEY_S):
+	elif Input.is_key_pressed(KEY_S) and is_on_floor():
 		dash_direction = Vector2.DOWN
 		current_dash_duration = vertical_dash_duration
 

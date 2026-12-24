@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cobcufu6bt3sb" path="res://Charachter sprites/Ghost-Guy-Full-Right.png" id="8_60mlk"]
 [ext_resource type="Texture2D" uid="uid://bvch4x7q54lgg" path="res://Charachter sprites/Ghost-Guy-Full-Right2.png" id="9_i4ail"]
 [ext_resource type="Texture2D" uid="uid://q1lkgaih8du" path="res://Charachter sprites/Ghost-Guy-Full-Right3.png" id="10_a38lo"]
-[ext_resource type="Texture2D" uid="uid://btpk434vy3gi3" path="res://assets/Background.png" id="11_4ni07"]
+[ext_resource type="Texture2D" uid="uid://ch1ejxe18lh1r" path="res://assets/Background.png" id="11_4ni07"]
 [ext_resource type="Texture2D" uid="uid://7ygjek42t7s5" path="res://assets/Progress-Bar.png" id="12_l71n6"]
 [ext_resource type="Texture2D" uid="uid://8ietwpabropb" path="res://assets/Dash-Bar.png" id="13_ke2ow"]
 
@@ -160,6 +160,7 @@ position_smoothing_speed = 7.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1424686463]
 layer = -1
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1507658138]
 z_index = -1

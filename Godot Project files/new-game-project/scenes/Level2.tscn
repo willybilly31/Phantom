@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://3o585nc48pwv" path="res://scripts/deadly_water.gd" id="11_nqrl8"]
 [ext_resource type="Texture2D" uid="uid://bkg6vgqmm1nma" path="res://assets/Pillars/Unphaseable-Pillars.png" id="12_fvkd4"]
 [ext_resource type="PackedScene" uid="uid://y4pu3ne1i28d" path="res://scenes/token.tscn" id="13_pj4lr"]
+[ext_resource type="Script" uid="uid://dthqvqt138kul" path="res://scenes/unphaseable_walls.gd" id="13_wd6ad"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fvkd4"]
 texture = ExtResource("6_0xt02")
@@ -166,6 +167,7 @@ tile_set = SubResource("TileSet_gyffv")
 z_index = 2
 tile_map_data = PackedByteArray("AAAhAAAAAAABAAEAAAAhAP//AAAAAAAAAAAhAP7/AAAAAAAAAAAhAP3/AAAAAAEAAAAhAPz/AAAAAAEAAAAhAPv/AAAAAAAAAAAhAPr/AAAAAAEAAAAhAPn/AAABAAAAAAAqAPn/AAABAAAAAAAqAPr/AAAAAAEAAAAqAPv/AAAAAAAAAAAqAPz/AAAAAAEAAAAqAP3/AAAAAAEAAAAqAP7/AAAAAAAAAAAqAP//AAAAAAAAAAAqAAAAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_nvl01")
+script = ExtResource("13_wd6ad")
 
 [node name="Token" parent="." unique_id=99764226 instance=ExtResource("13_pj4lr")]
 position = Vector2(136, 7)
