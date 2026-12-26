@@ -23,7 +23,7 @@ func update_menu():
 	background.position = Vector2.ZERO
 	background.size = Vector2(320, 180)
 
-	back.position = Vector2(10, 10)
+	back.position = Vector2(95, 130)
 
 
 func back_menu():
