@@ -116,7 +116,7 @@ physics_layer_0/collision_layer = 2
 sources/0 = SubResource("TileSetAtlasSource_k5r18")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ghrvs"]
-size = Vector2(84.44346, 22.875)
+size = Vector2(84.44346, 21.875)
 
 [node name="Level3" type="Node2D" unique_id=933843225]
 
@@ -161,7 +161,7 @@ position = Vector2(480, 226.5625)
 shape = SubResource("RectangleShape2D_ghrvs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeadlyWater" unique_id=156216661]
-position = Vector2(336, 27.4375)
+position = Vector2(336, 27.9375)
 shape = SubResource("RectangleShape2D_ghrvs")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="DeadlyWater" unique_id=1631618988]
