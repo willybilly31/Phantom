@@ -13,7 +13,8 @@ config_version=5
 config/name="Phantom"
 run/main_scene="uid://dhu73jaq0eomd"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+boot_splash/image="uid://d17kehd41h136"
+config/icon="uid://1csj2u4dxt7e"
 
 [display]
 
